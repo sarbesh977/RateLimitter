@@ -1,0 +1,149 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #201f2b;
+  color: #f0f0f5;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.card {
+  background: #2b2a3d;
+  border: 1px solid #443f5c;
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.4rem;
+  color: #b39ddb;
+}
+
+.subtitle {
+  color: #a0a0b8;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.client-select {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.client-select label {
+  font-size: 0.85rem;
+  color: #a0a0b8;
+}
+
+.client-select select {
+  background: #201f2b;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.9rem;
+  border: 1px solid #443f5c;
+  border-radius: 4px;
+  color: #f0f0f5;
+}
+
+.bucket {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.token-row {
+  display: flex;
+  gap: 6px;
+}
+
+.token-box {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #6a5d8a;
+  border-radius: 2px;
+}
+
+.token-box.filled {
+  background-color: #7f5af0;
+}
+
+.token-box.empty {
+  background-color: #38364d;
+}
+
+.bucket-label {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #f0f0f5;
+}
+
+.send-btn {
+  background-color: #7f5af0;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.send-btn:hover:not(:disabled) {
+  background-color: #6a45d8;
+}
+
+.send-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.result {
+  margin-top: 1.25rem;
+  padding: 0.75rem;
+  border-radius: 4px;
+  text-align: left;
+  font-size: 0.8rem;
+}
+
+.result.allowed {
+  background-color: #263b2b;
+  border: 1px solid #4caf50;
+}
+
+.result.rejected {
+  background-color: #3d2626;
+  border: 1px solid #e57373;
+}
+
+.result pre {
+  margin: 0.5rem 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #d0d0e0;
+}
+
+.footer {
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  color: #6a6a85;
+}
