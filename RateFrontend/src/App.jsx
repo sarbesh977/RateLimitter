@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import './App.css';
 
-const API_BASE = 'http://localhost:3000';
+const API_BASE = 'http://18.225.168.26:3000';
 const CLIENTS = ['client-A', 'client-B', 'client-C'];
 
 function App() {
