@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import './App.css';
 
 const API_BASE = 'http://18.225.168.26:3000';
@@ -8,18 +8,49 @@ function App() {
   const [selectedClient, setSelectedClient] = useState(CLIENTS[0]);
   const [lastResult, setLastResult] = useState(null);
   const [status, setStatus] = useState(null);
+  const [displayTokens, setDisplayTokens] = useState(0);
   const [loading, setLoading] = useState(false);
+
+  const statusRef = useRef(null);
+  const animationFrameRef = useRef(null);
 
   const fetchStatus = useCallback(async (client) => {
     const res = await fetch(`${API_BASE}/status`, {
       headers: { 'X-Client-Id': client },
     });
     const data = await res.json();
-    setStatus(data);
+    const fetchedAt = Date.now();
+    const snapshot = { ...data, fetchedAt };
+    statusRef.current = snapshot;
+    setStatus(snapshot);
   }, []);
 
   useEffect(() => {
     fetchStatus(selectedClient);
+  }, [selectedClient, fetchStatus]);
+
+  useEffect(() => {
+    const tick = () => {
+      const snapshot = statusRef.current;
+      if (snapshot) {
+        const elapsedSeconds = (Date.now() - snapshot.fetchedAt) / 1000;
+        const projected = Math.min(
+          snapshot.capacity,
+          snapshot.tokens + elapsedSeconds * snapshot.refillRate
+        );
+        setDisplayTokens(projected);
+      }
+      animationFrameRef.current = requestAnimationFrame(tick);
+    };
+    animationFrameRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(animationFrameRef.current);
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      fetchStatus(selectedClient);
+    }, 5000);
+    return () => clearInterval(interval);
   }, [selectedClient, fetchStatus]);
 
   async function sendRequest() {
@@ -38,6 +69,10 @@ function App() {
     await fetchStatus(selectedClient);
     setLoading(false);
   }
+
+  const capacity = status?.capacity || 0;
+  const filledCount = Math.floor(displayTokens);
+  const fractional = displayTokens - filledCount;
 
   return (
     <div className="page">
@@ -65,15 +100,25 @@ function App() {
         <div className="bucket">
           <div className="token-row">
             {status &&
-              Array.from({ length: status.capacity }).map((_, i) => (
-                <div
-                  key={i}
-                  className={`token-box ${i < Math.floor(status.tokens) ? 'filled' : 'empty'}`}
-                />
-              ))}
+              Array.from({ length: capacity }).map((_, i) => {
+                const isFilled = i < filledCount;
+                const isCharging = i === filledCount && filledCount < capacity;
+                return (
+                  <div key={i} className="token-box-wrapper">
+                    <div className={`token-box ${isFilled ? 'filled' : 'empty'}`}>
+                      {isCharging && (
+                        <div
+                          className="token-glow"
+                          style={{ height: `${fractional * 100}%` }}
+                        />
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
           </div>
           <div className="bucket-label">
-            {status ? `${Math.floor(status.tokens)} / ${status.capacity}` : '...'}
+            {status ? `${filledCount} / ${capacity}` : '...'}
           </div>
         </div>
 

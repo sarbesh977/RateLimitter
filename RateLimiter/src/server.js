@@ -15,7 +15,7 @@ app.get('/', limiter, (req, res) => {
 app.get('/status', async(req, res)=>{
   const key= req.headers['x-client-id']||req.ip;
   const state= await peek(key, 5, 0.2);
-  res.json(state);
+  res.json({ ...state, refillRate: 0.2 });
 });
 
 app.listen(PORT, () => {

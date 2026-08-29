@@ -46,7 +46,7 @@ async function peek(clientKey, capacity, refillRate){
     const elapsed= Math.max(0, now-lastRefill);
     tokens= Math.min(capacity, tokens+ elapsed*refillRate);
 
-    return{ tokens: Math.floor(tokens), capacity};
+    return{ tokens: Math.round(tokens * 1000) / 1000, capacity};
 }
 
 module.exports= {tryConsume, peek};
